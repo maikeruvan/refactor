@@ -22,11 +22,11 @@ const quote2 = {
   dateTrashed: null,
 };
 
-quoteRecord.push(quote1);
-quoteRecord.push(quote2);
+// quoteRecord.push(quote1);
+// quoteRecord.push(quote2);
 
 const tableValue = {
-  mode: "active",
+  mode: "trashed",
   dataToRender: quoteRecord,
 };
 

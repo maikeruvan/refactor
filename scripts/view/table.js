@@ -2,7 +2,7 @@ import formatter from "../utilities/formatter.js";
 import checker from "../utilities/checker.js";
 import nodeBuilder from "../utilities/node-builder.js";
 
-function createTable() {
+function createTable(tableSelector) {
   let eventHandlers = {};
   let isListening = false;
 
@@ -22,7 +22,7 @@ function createTable() {
 
   const BASE_HEADER = ["ID", "Quote", "Author", "Source"];
 
-  const quoteTable = document.getElementById("quote-record-table");
+  const quoteTable = document.getElementById(tableSelector);
 
   function handleTableClick(event) {
     // Do the DOM traversal and click checking
@@ -39,7 +39,7 @@ function createTable() {
     }
   }
 
-  function unBindHandlers() {
+  function unbindHandlers() {
     eventHandlers = {};
     // remove the listener and pass handleTableClick so it gets removed
     isListening = false;
@@ -80,7 +80,9 @@ function createTable() {
     if (dataToRender.length === 0) {
       const emptyTableRow = buildEmptyTableRow(headerValues.length);
 
-      tableDataFragment.append(tableHeader, emptyTableRow);
+      const tableBody = buildTableBody(emptyTableRow);
+
+      tableDataFragment.append(tableHeader, tableBody);
 
       quoteTable.replaceChildren(tableDataFragment);
 
@@ -283,10 +285,27 @@ function createTable() {
   return {
     renderTable,
     bindHandlers,
-    unBindHandlers,
+    unbindHandlers,
   };
 }
 
-const quoteTable = createTable();
+// Allows me to reuse and inject any DOM container I want
+const quoteTable = createTable("quote-record-table");
 
 export default quoteTable;
+
+// TODO - to refactor my for buildButton methods
+// const ACTION_BUTTON_SPECS = {
+//   edit: {
+//     path: "M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4,0 0.78,0.15T19.05,3.6L20.43,5q0.3,0.27 0.44,0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3ZM19,6.4L17.6,5L19,6.4ZM15.48,8.52L14.78,7.8L16.2,9.23l-0.72-0.7Z",
+//     btnAction: "edit-btn",
+//     className: "quote-table__edit-btn",
+//     ariaLabel: "Edit Quote",
+//   },
+//   // ...trash, restore, permanentDelete
+// };
+
+// function createActionBtn({ path, btnAction, className, ariaLabel }) {
+//   const svg = nodeBuilder.buildSvgIcon(path);
+//   return nodeBuilder.buildBtn(svg, { btnAction, className, ariaLabel });
+// }
